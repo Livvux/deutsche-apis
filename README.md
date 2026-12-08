@@ -1,6 +1,6 @@
 # Kostenlose APIs und Open Data für Deutschland
 
-Eine deutschsprachige Sammlung mit 23 Datenquellen für Apps, Dashboards und eigene Projekte: von Postleitzahlen und DWD-Wetter über Spritpreise und Regionalstatistik bis zu Gesetzesvorhaben.
+Eine deutschsprachige Sammlung mit 27 Datenquellen für Deutschland und einem internationalen Bonus: von Postleitzahlen und DWD-Wetter über Spritpreise und Regionalstatistik bis zu Gesetzesvorhaben.
 
 **Kostenlos heißt nicht ohne API-Schlüssel.** Manche Quellen verlangen eine Registrierung, setzen Mengenlimits oder veröffentlichen Daten als Download statt als API. Maßgeblich sind immer die Bedingungen und Lizenzen des Anbieters. Die Liste verspricht weder durchgehend kostenlosen kommerziellen Zugang noch eine stabile Schnittstelle für jedes Portal.
 
@@ -18,6 +18,28 @@ Eine deutschsprachige Sammlung mit 23 Datenquellen für Apps, Dashboards und eig
 | [Pegelonline](https://www.pegelonline.wsv.de/) | Wasserstände an Bundeswasserstraßen | Offizielle Pegeldaten und Schnittstellen |
 | [Tankerkönig](https://creativecommons.tankerkoenig.de/) | Aktuelle Benzin- und Dieselpreise | API-Key; Nutzungsbedingungen und Rate Limits beachten |
 | [DB API Marketplace](https://developers.deutschebahn.com/) | Fahrpläne, Bahnhöfe, Aufzugstatus | Zugang je API; teilweise Registrierung und API-Key |
+
+## E-Auto: Ladesäulen, Verfügbarkeit und Preise
+
+| Quelle | Daten | Zugang / Hinweis |
+| --- | --- | --- |
+| [Ladesäulenregister der Bundesnetzagentur](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Schnittstellen/start.html) | Amtliches Register öffentlich zugänglicher Ladestationen mit abgeschlossener Meldung | Täglich aktualisierte öffentliche Schnittstelle; [CSV/Excel](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html) monatlich. Keine Live-Belegung. |
+| [Open Charge Map](https://www.openchargemap.org/develop/api) | Internationale Ladestationen, Anschlüsse und Leistung, auch für Deutschland | JSON-API mit kostenlosem Key nach Anmeldung. Keine verlässliche Live-Belegung. |
+| [Mobilithek: AFIR-Ladeinfrastruktur](https://mobilithek.info/blog/datex-2-daten-zu-ladeinfrastruktur) | Statische Daten, Verfügbarkeit und Ad-hoc-Preise je Betreiber, etwa in [diesem dynamischen Angebot](https://mobilithek.info/offers/971513500454850560) | Kostenlose Betreiberfeeds im DATEX-II-Format. Abdeckung und Zugang je Angebot prüfen; kein einzelner deutschlandweit vollständiger Live-Feed bestätigt. |
+| [MobiData BW: E-Ladesäulen](https://mobidata-bw.de/de/dataset/e-ladesaulen) | Standorte, Anschlüsse, Tarife und Status der angeschlossenen Anbieter in Baden-Württemberg | Öffentliche OCPI-3.0-API und CSV; die API-Abfrage unten funktioniert ohne Schlüssel. Abdeckung und Aktualität hängen vom Anbieter ab. |
+
+**Beispiel: verfügbare Ladepunkte mit Aktualisierungszeit.** Das Beispiel fragt nur nach einer Antwort und setzt eine relative Zeitschranke. Es sucht nicht nach dem nächstgelegenen Ladepunkt. Bei einer Suche zusätzlich nach der Region filtern. Ein alter oder fehlender Status bedeutet „unbekannt“, nicht „frei“.
+
+```bash
+since=$(python3 -c 'from datetime import datetime, timedelta, timezone; print((datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(timespec="seconds"))')
+curl -fsSG 'https://api.mobidata-bw.de/ocpdb/api/public/ocpi/3.0/evses' \
+  --data-urlencode 'status=AVAILABLE' \
+  --data-urlencode "last_updated_since=$since" \
+  --data-urlencode 'limit=1' \
+  | jq '.items[] | {status, status_last_updated}'
+```
+
+Der Zeitfilter bezieht sich auf die Aktualisierung des Datensatzes. Für die Anzeige einer verfügbaren Ladestelle zusätzlich `status_last_updated` prüfen. Eine leere Antwort ist möglich.
 
 ## Wirtschaft, Energie und Statistik
 
@@ -42,8 +64,18 @@ Eine deutschsprachige Sammlung mit 23 Datenquellen für Apps, Dashboards und eig
 | [Rechtsinformationen des Bundes](https://testphase.rechtsinformationen.bund.de/) | Gesetze und Gerichtsentscheidungen | Testphase; Änderungen möglich |
 | [Tagesschau-API](https://tagesschau.api.bund.dev/) | Nachrichten | Von der Community dokumentierter Zugang; keine offizielle Stabilitätszusage |
 
+## Internationaler Bonus: Softwareversionen und Support
+
+[endoflife.date](https://endoflife.date/) sammelt Releases, Supportzeiträume und End-of-Life-Daten für Softwareprodukte. Die folgenden JSON-GETs funktionieren ohne API-Key:
+
+- [Produktliste](https://endoflife.date/api/v1/products): Welche Produkte sind erfasst?
+- [Blender: neuester erfasster Release](https://endoflife.date/api/v1/products/blender/releases/latest): `result.name` enthält die Versionsbezeichnung.
+- [Blender: Release-Zyklen](https://endoflife.date/api/v1/products/blender/): Versionszweige und, soweit dokumentiert, Supportdaten.
+
+Für automatische Update-Entscheidungen die Angaben bei Bedarf mit den Release- oder Support-Hinweisen des Herstellers abgleichen.
+
 ## Mitmachen
 
-Eine relevante Quelle fehlt oder ein Link funktioniert nicht mehr? Öffne ein Issue oder einen Pull Request mit Link, kurzem Anwendungsbeispiel und Angaben zu Zugang, Limits und Lizenz. Reine Linkwerbung und veröffentlichte Zugangsschlüssel gehören nicht in die Liste.
+Eine relevante Quelle fehlt oder ein Link funktioniert nicht mehr? Öffne ein [Issue](https://github.com/Livvux/deutsche-apis/issues/new) oder schick einen Pull Request: Repo [forken](https://github.com/Livvux/deutsche-apis/fork), die README im eigenen Fork ändern und den PR gegen `Livvux/deutsche-apis:main` öffnen. Du brauchst keine Schreibrechte im Original. Nenne Link, kurzes Anwendungsbeispiel und, wenn bekannt, Zugang, Limits und Lizenz. Reine Linkwerbung und veröffentlichte Zugangsschlüssel gehören nicht in die Liste.
 
 Ausgangspunkt: die beiden Beiträge von [@Rachiiiid (Teil 1)](https://x.com/Rachiiiid/status/2129940433941725525) und [@Rachiiiid (Teil 2)](https://x.com/Rachiiiid/status/2130258190839247309). Die Sammlung ist neu auf Deutsch formuliert und nach Datenart und Zugangsform geordnet.
