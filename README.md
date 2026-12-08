@@ -27,6 +27,7 @@ Eine deutschsprachige Sammlung mit 27 Datenquellen für Deutschland und einem in
 | [Open Charge Map](https://www.openchargemap.org/develop/api) | Internationale Ladestationen, Anschlüsse und Leistung, auch für Deutschland | JSON-API mit kostenlosem Key nach Anmeldung. Keine verlässliche Live-Belegung. |
 | [Mobilithek: AFIR-Ladeinfrastruktur](https://mobilithek.info/blog/datex-2-daten-zu-ladeinfrastruktur) | Statische Daten, Verfügbarkeit und Ad-hoc-Preise je Betreiber, etwa in [diesem dynamischen Angebot](https://mobilithek.info/offers/971513500454850560) | Kostenlose Betreiberfeeds im DATEX-II-Format. Abdeckung und Zugang je Angebot prüfen; kein einzelner deutschlandweit vollständiger Live-Feed bestätigt. |
 | [MobiData BW: E-Ladesäulen](https://mobidata-bw.de/de/dataset/e-ladesaulen) | Standorte, Anschlüsse, Tarife und Status der angeschlossenen Anbieter in Baden-Württemberg | Öffentliche OCPI-3.0-API und CSV; die API-Abfrage unten funktioniert ohne Schlüssel. Abdeckung und Aktualität hängen vom Anbieter ab. |
+| [End-of-life (EOL)](https://endoflife.date/) | Versionsinformationen zu vielen Applikationen (welche ist die aktuelle stable? etc.) | Öffentliche API, ohne Token & co. |
 
 **Beispiel: verfügbare Ladepunkte mit Aktualisierungszeit.** Das Beispiel fragt nur nach einer Antwort und setzt eine relative Zeitschranke. Es sucht nicht nach dem nächstgelegenen Ladepunkt. Bei einer Suche zusätzlich nach der Region filtern. Ein alter oder fehlender Status bedeutet „unbekannt“, nicht „frei“.
 
