@@ -1,6 +1,6 @@
 # Kostenlose APIs und Open Data für Deutschland
 
-Eine deutschsprachige Sammlung mit 27 Datenquellen für Deutschland und einem internationalen Bonus: von Postleitzahlen und DWD-Wetter über Spritpreise und Regionalstatistik bis zu Gesetzesvorhaben.
+Eine deutschsprachige Sammlung mit 33 Datenquellen für Deutschland und einem internationalen Bonus: von Postleitzahlen und DWD-Wetter über Spritpreise und Regionalstatistik bis zu Gesetzesvorhaben.
 
 **Kostenlos heißt nicht ohne API-Schlüssel.** Manche Quellen verlangen eine Registrierung, setzen Mengenlimits oder veröffentlichen Daten als Download statt als API. Maßgeblich sind immer die Bedingungen und Lizenzen des Anbieters. Die Liste verspricht weder durchgehend kostenlosen kommerziellen Zugang noch eine stabile Schnittstelle für jedes Portal.
 
@@ -19,6 +19,19 @@ Eine deutschsprachige Sammlung mit 27 Datenquellen für Deutschland und einem in
 | [Tankerkönig](https://creativecommons.tankerkoenig.de/) | Aktuelle Benzin- und Dieselpreise | API-Key; Nutzungsbedingungen und Rate Limits beachten |
 | [DB API Marketplace](https://developers.deutschebahn.com/) | Fahrpläne, Bahnhöfe, Aufzugstatus | Zugang je API; teilweise Registrierung und API-Key |
 
+## Offene Geodaten und Mobilitätsfeeds
+
+| Quelle | Daten | Zugang / Lizenz |
+| --- | --- | --- |
+| [BKG: Verwaltungsgebiete VG250](https://gdz.bkg.bund.de/index.php/default/open-data/wfs-verwaltungsgebiete-1-250-000-stand-01-01-wfs-vg250.html) | Amtliche Grenzen und Schlüssel für Länder, Kreise und Gemeinden in ganz Deutschland | Offener WFS (Vektordaten); Datenlizenz Deutschland – Namensnennung 2.0. |
+| [Bayerische Vermessungsverwaltung: DOP20](https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?active=SERVICE&pn=dop20rgb) | Entzerrte Luftbilder für Bayern mit 20 cm Bodenauflösung | WMS und WMTS für Kartenbilder; CC BY 4.0. |
+| [Geoportal Berlin: Adressen Berlin](https://gdi.berlin.de/geonetwork/geonetwork/api/records/47500aa2-b511-4167-8da6-da80e32dfbc9) | Amtliche Adresspunkte mit Koordinaten | WFS; Datenlizenz Deutschland – Zero 2.0 laut aktuellem Metadatensatz. |
+| [Berlin: Baustellen, Sperrungen und Verkehrsstörungen](https://daten.berlin.de/datensaetze/baustellen-sperrungen-und-sonstige-storungen-von-besonderem-verkehrlichem-interesse) | Ausgewählte Verkehrsstörungen im Stadtgebiet | Zwei GeoJSON-Feeds für Landesmeldestelle und Verkehrsredaktion; nicht vollständig. Datenlizenz Deutschland – Namensnennung 2.0. |
+| [MobiData BW: Baustelleninformationen](https://mobidata-bw.de/de/dataset/baustelleninformationen-baden-wurttemberg) | Baustellen und ausgewählte Umleitungen in Baden-Württemberg | Gebündelt als GeoParquet; BEMaS-Daten auch als GeoJSON und DATEX II. Datenlizenz Deutschland – Namensnennung 2.0. |
+| [Mitteldeutscher Verkehrsverbund: Open Data](https://www.mdv.de/service/downloads/) | Haltestellen, Koordinaten und Sollfahrpläne im MDV-Gebiet | GTFS-ZIP und separate Haltestellendatei; kein Echtzeit-Feed. Lizenz laut Anbieter: CC BY 4.0. |
+
+Fundstelle für diese Auswahl: [Google Maps/Google Earth, rechtliche Hinweise, Abschnitt 3.21 „Germany“](https://www.google.com/help/legalnotices_maps/). Verlinkt sind die Originalquellen, nicht Googles Karteninhalte. Maßgeblich sind die Lizenz und der Quellenvermerk der jeweils verlinkten Ressource.
+
 ## E-Auto: Ladesäulen, Verfügbarkeit und Preise
 
 | Quelle | Daten | Zugang / Hinweis |
@@ -27,7 +40,6 @@ Eine deutschsprachige Sammlung mit 27 Datenquellen für Deutschland und einem in
 | [Open Charge Map](https://www.openchargemap.org/develop/api) | Internationale Ladestationen, Anschlüsse und Leistung, auch für Deutschland | JSON-API mit kostenlosem Key nach Anmeldung. Keine verlässliche Live-Belegung. |
 | [Mobilithek: AFIR-Ladeinfrastruktur](https://mobilithek.info/blog/datex-2-daten-zu-ladeinfrastruktur) | Statische Daten, Verfügbarkeit und Ad-hoc-Preise je Betreiber, etwa in [diesem dynamischen Angebot](https://mobilithek.info/offers/971513500454850560) | Kostenlose Betreiberfeeds im DATEX-II-Format. Abdeckung und Zugang je Angebot prüfen; kein einzelner deutschlandweit vollständiger Live-Feed bestätigt. |
 | [MobiData BW: E-Ladesäulen](https://mobidata-bw.de/de/dataset/e-ladesaulen) | Standorte, Anschlüsse, Tarife und Status der angeschlossenen Anbieter in Baden-Württemberg | Öffentliche OCPI-3.0-API und CSV; die API-Abfrage unten funktioniert ohne Schlüssel. Abdeckung und Aktualität hängen vom Anbieter ab. |
-| [End-of-life (EOL)](https://endoflife.date/) | Versionsinformationen zu vielen Applikationen (welche ist die aktuelle stable? etc.) | Öffentliche API, ohne Token & co. |
 
 **Beispiel: verfügbare Ladepunkte mit Aktualisierungszeit.** Das Beispiel fragt nur nach einer Antwort und setzt eine relative Zeitschranke. Es sucht nicht nach dem nächstgelegenen Ladepunkt. Bei einer Suche zusätzlich nach der Region filtern. Ein alter oder fehlender Status bedeutet „unbekannt“, nicht „frei“.
 
