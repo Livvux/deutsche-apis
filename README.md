@@ -1,6 +1,6 @@
 # Kostenlose APIs und Open Data für Deutschland
 
-Eine deutschsprachige Sammlung mit 33 Datenquellen für Deutschland und einem internationalen Bonus: von Postleitzahlen und DWD-Wetter über Spritpreise und Regionalstatistik bis zu Gesetzesvorhaben.
+Eine deutschsprachige Sammlung mit 46 Datenquellen für Deutschland und einem internationalen Bonus: von Postleitzahlen und DWD-Wetter über Spritpreise und Regionalstatistik bis zu Gesetzesvorhaben.
 
 **Kostenlos heißt nicht ohne API-Schlüssel.** Manche Quellen verlangen eine Registrierung, setzen Mengenlimits oder veröffentlichen Daten als Download statt als API. Maßgeblich sind immer die Bedingungen und Lizenzen des Anbieters. Die Liste verspricht weder durchgehend kostenlosen kommerziellen Zugang noch eine stabile Schnittstelle für jedes Portal.
 
@@ -13,11 +13,17 @@ Eine deutschsprachige Sammlung mit 33 Datenquellen für Deutschland und einem in
 | [Feiertage-API](https://feiertage-api.de/) | Gesetzliche Feiertage nach Bundesland | Öffentliche API |
 | [Mehr Schulferien](https://www.mehr-schulferien.de/) | Schulferien nach Bundesland | Portal mit API |
 | [Bright Sky](https://brightsky.dev/) | Beobachtungen und Vorhersagen des DWD | Öffentliche API |
-| [Warnung.Bund](https://warnung.bund.de/) | Amtliche Warnmeldungen | Offizielles Portal; [Community-Dokumentation](https://bund.dev/) zur Schnittstelle |
-| [Autobahn-Verkehr](https://verkehr.autobahn.de/) | Baustellen und Verkehrsmeldungen | Verkehrsportal; Schnittstellennutzung separat prüfen |
+| [Warnung.Bund](https://warnung.bund.de/) | Amtliche Warnmeldungen | Offizielles Portal; [Community-Dokumentation zur NINA-Schnittstelle](https://nina.api.bund.dev/) |
+| [Autobahn-Verkehr](https://verkehr.autobahn.de/) | Baustellen und Verkehrsmeldungen | Öffentliche [JSON-Schnittstelle](https://verkehr.autobahn.de/o/autobahn/); [Community-Dokumentation](https://autobahn.api.bund.dev/). |
 | [Pegelonline](https://www.pegelonline.wsv.de/) | Wasserstände an Bundeswasserstraßen | Offizielle Pegeldaten und Schnittstellen |
 | [Tankerkönig](https://creativecommons.tankerkoenig.de/) | Aktuelle Benzin- und Dieselpreise | API-Key; Nutzungsbedingungen und Rate Limits beachten |
 | [DB API Marketplace](https://developers.deutschebahn.com/) | Fahrpläne, Bahnhöfe, Aufzugstatus | Zugang je API; teilweise Registrierung und API-Key |
+| [UBA: Luftdaten-API v4](https://luftdaten.umweltbundesamt.de/api/air-data/v4/doc) | Messstationen, Luftschadstoffe und aktuelle Luftqualität | Offizielle REST-API; [JSON-Beispiel](https://luftdaten.umweltbundesamt.de/api/air-data/v4/components/json) ohne Schlüssel geprüft. |
+| [Länderübergreifendes Hochwasserportal](https://www.hochwasserzentralen.de/) | Hochwasserlage und Informationen der Länder | Öffentliche Datenendpunkte und [Community-Dokumentation](https://github.com/bundesAPI/hochwasserzentralen-api); Rechte je Pegelbetreiber beachten. |
+| [BfS: ODL-Info](https://odlinfo2.bfs.de/) | Messwerte der Gamma-Ortsdosisleistung in Deutschland | Amtlicher [WFS](https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&request=GetCapabilities) ohne Schlüssel. |
+| [VAG Nürnberg: Echtzeitabfahrten](https://opendata.vag.de/organization/vag-verkehrs-aktiengesellschaft-nurnberg) | Abfahrten und Haltestellen im VAG-Gebiet | Offizielle API-Dokumentation; [JSON-Abfahrtsbeispiel](https://start.vag.de/dm/api/abfahrten.json/vgn/1391) ohne Schlüssel geprüft. |
+| [Regionalatlas Deutschland](https://www.statistikportal.de/de/open-data) | Regionalindikatoren der amtlichen Statistik als Kartenlayer | Offizieller WCS-Download (GeoTIFF); ergänzt die tabellarische Regionaldatenbank. |
+| [Abfallnavi](https://github.com/bundesAPI/abfallnavi-api) | Abfuhrtermine nach Ort, Straße und Abfallart in teilnehmenden Kommunen | Community-Dokumentation; [öffentlicher JSON-Abruf für Nürnberg](https://nuernberg-abfallapp.regioit.de/abfall-app-nuernberg/rest/orte) geprüft. Nicht bundesweit. |
 
 ## Offene Geodaten und Mobilitätsfeeds
 
@@ -67,6 +73,7 @@ Der Zeitfilter bezieht sich auf die Aktualisierung des Datensatzes. Für die Anz
 | [Regionalstatistik](https://www.regionalstatistik.de/) | Daten für Kreise und Gemeinden | Amtliche Datenbank mit Webservice |
 | [Dashboard Deutschland](https://www.dashboard-deutschland.de/) | Konjunktur- und Wirtschaftsindikatoren | Offizielles Dashboard; Datenzugang je Kennzahl prüfen |
 | [Jobsuche der Arbeitsagentur](https://www.arbeitsagentur.de/jobsuche/) | Stellenangebote | Offizielles Portal; [Community-Dokumentation](https://github.com/bundesAPI/jobsuche-api) ohne offizielle API-Zusage |
+| [Bundeshaushalt: Download-Portal](https://www.bundeshaushalt.de/DE/Download-Portal/download-portal.html) | Haushaltspläne und Haushaltsentwürfe des Bundes | Offizielle CSV-Downloads; auch kommerziell nach den dort genannten Bedingungen nutzbar. Keine stabile öffentliche API für das interne Dashboard behauptet. |
 
 ## Politik, Recht und Nachrichten
 
@@ -76,6 +83,19 @@ Der Zeitfilter bezieht sich auf die Aktualisierung des Datensatzes. Für die Anz
 | [Abgeordnetenwatch](https://www.abgeordnetenwatch.de/api) | Abgeordnete, Fragen und Abstimmungen | API des Anbieters |
 | [Rechtsinformationen des Bundes](https://testphase.rechtsinformationen.bund.de/) | Gesetze und Gerichtsentscheidungen | Testphase; Änderungen möglich |
 | [Tagesschau-API](https://tagesschau.api.bund.dev/) | Nachrichten | Von der Community dokumentierter Zugang; keine offizielle Stabilitätszusage |
+| [Lobbyregister des Bundestags](https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716) | Registrierte Organisationen und Angaben zur Interessenvertretung | Offizielle API und JSON-Downloads; die aktuelle Schlüsselregel steht in der Dokumentation. |
+| [Bundestag: parlamentarische Open Data](https://www.bundestag.de/services/opendata/) | Plenarprotokolle, Stammdaten der Abgeordneten und weitere Originaldaten | Offizielle XML-/JSON-Downloads, ergänzend zur DIP-Suche. |
+| [Auswärtiges Amt: Open Data](https://www.auswaertiges-amt.de/de/service/opendata/open-data-schnittstelle-736118) | Reise- und Sicherheitshinweise, Reisewarnungen sowie Auslandsvertretungen | Offizieller [JSON-Feed](https://www.auswaertiges-amt.de/opendata/travelwarning) ohne Schlüssel; Quellenhinweise und Nutzungsbedingungen beachten. |
+
+## Kultur, Gesundheit und Landwirtschaft
+
+| Quelle | Daten | Zugang / Hinweis |
+| --- | --- | --- |
+| [Deutsche Digitale Bibliothek: Schnittstellen](https://pro.deutsche-digitale-bibliothek.de/daten-nutzen/schnittstellen) | Suche und Metadaten digitalisierter Kulturgüter | Öffentliche API-Methoden laut aktueller Schnittstellenseite; interne Methoden getrennt. Rechte an Objekten und Metadaten einzeln prüfen. |
+| [BfArM: DiGA-Verzeichnis](https://www.bfarm.de/DE/Medizinprodukte/Aufgaben/DiGA-und-DiPA/DiGA/Wissenswertes/_artikel.html) | Strukturierte Verzeichnisdaten zu bewerteten digitalen Gesundheitsanwendungen | Offizielle FHIR-API; Zugang muss beim BfArM beantragt werden. Kein anonymer Beispielabruf. |
+| [BVL: Pflanzenschutzmittelzulassungen](https://psm-api.bvl.bund.de/) | Amtliche Zulassungsdaten für Deutschland | Offizielle REST-API mit Datenstand und Nutzungshinweisen; die zugrunde liegende Datenbank wird monatlich bereitgestellt. |
+
+Ergänzende Fundstelle: [API-Katalog von bund.dev](https://bund.dev/apis) und sein [maschinenlesbarer Index](https://github.com/bundesAPI/apis/blob/main/index.json). Wenn verfügbar, führt diese Sammlung zu den Primärquellen.
 
 ## Internationaler Bonus: Softwareversionen und Support
 
